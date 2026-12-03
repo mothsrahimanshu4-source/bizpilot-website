@@ -63,3 +63,11 @@ This is a front-end educational prototype. It uses sample data stored in JavaScr
 - `Add inventory and sales interactions`
 - `Add expense, customer and AI demo sections`
 - `Polish mobile layout and documentation`
+## Student Details
+
+- **Name:** Himanshu
+- **Roll Number:** 2405301035
+- **Website Name:** BizPilot
+- **GitHub Repository:** https://github.com/mothshrahimanshu4-source/bizpilot-website
+- **Live Website:** [Paste your Cloudflare Production URL here]
+- **Hosting Platform:** Cloudflare Workers
