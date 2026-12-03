@@ -1,6 +1,28 @@
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const money = n => "₹" + Number(n).toLocaleString("en-IN");
+const API_URL = "https://bizpilot-website-pgq5.onrender.com";
+
+async function loadDashboardData() {
+  try {
+    const response = await fetch(`${API_URL}/api/dashboard`);
+
+    if (!response.ok) {
+      throw new Error("Backend API error");
+    }
+
+    const data = await response.json();
+
+    $("#revenueStat").textContent = money(data.revenue);
+    $("#salesStat").textContent = Number(data.sales).toLocaleString("en-IN");
+    $("#expenseStat").textContent = money(data.expenses);
+    $("#profitStat").textContent = money(data.netProfit);
+
+  } catch (error) {
+    console.error("Dashboard API error:", error);
+    toast("Could not load live dashboard data.");
+  }
+}
 let products = [
  {name:"Wireless Mouse",sku:"SKU-1024",category:"Electronics",price:799,qty:4},
  {name:"Notebook A5",sku:"SKU-2041",category:"Stationery",price:120,qty:7},
@@ -118,3 +140,4 @@ $("#downloadReportBtn").addEventListener("click",()=>{
  const csv=rows.map(r=>r.join(",")).join("\n"),blob=new Blob([csv],{type:"text/csv"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="bizpilot-monthly-report.csv";a.click();URL.revokeObjectURL(url);toast("Your sample report has been downloaded.");
 });
 renderRecent();renderInventory();renderSales();renderCustomers();renderExpenses();renderBars();
+loadDashboardData();
