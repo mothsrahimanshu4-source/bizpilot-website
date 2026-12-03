@@ -68,6 +68,6 @@ This is a front-end educational prototype. It uses sample data stored in JavaScr
 - **Name:** Himanshu
 - **Roll Number:** 2405301035
 - **Website Name:** BizPilot
-- **GitHub Repository:** https://github.com/mothshrahimanshu4-source/bizpilot-website
+- **GitHub Repository: https://bizpilot-website.mothsrahimanshu4.workers.dev/
 - **Live Website:** [Paste your Cloudflare Production URL here]
 - **Hosting Platform:** Cloudflare Workers
