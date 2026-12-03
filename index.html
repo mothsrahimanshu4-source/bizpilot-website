@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BizPilot helps small businesses track sales, inventory, expenses and performance with practical AI-powered insights.">
+  <meta name="theme-color" content="#101a35">
+  <title>BizPilot — Smart Business Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="BizPilot home">
+        <span class="brand-mark">B</span><span>biz<span class="brand-light">pilot</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-link" data-page="inventory"><span class="nav-icon">▤</span>Inventory</button>
+        <button class="nav-link" data-page="sales"><span class="nav-icon">↗</span>Sales</button>
+        <button class="nav-link" data-page="expenses"><span class="nav-icon">₹</span>Expenses</button>
+        <button class="nav-link" data-page="customers"><span class="nav-icon">♙</span>Customers</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+      </nav>
+      <div class="workspace-label tools-label">TOOLS</div>
+      <nav class="nav-menu">
+        <button class="nav-link" data-page="assistant"><span class="nav-icon">✧</span>AI Assistant <span class="new-tag">AI</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Get quick tips to make the most of BizPilot.</p><button data-page="assistant">Ask BizPilot AI <span>→</span></button></div>
+        <div class="profile"><div class="avatar">HM</div><div><strong>Himanshu</strong><small>Business owner</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="top-actions">
+          <span class="date-label" id="todayLabel"></span>
+          <button class="icon-button" id="notificationBtn" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">HM</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-section active" id="page-overview">
+          <div class="page-heading">
+            <div><p class="eyebrow">YOUR BUSINESS AT A GLANCE</p><h1>Good morning, Himanshu <span class="wave">✦</span></h1><p class="muted">Here's what's happening with your business today.</p></div>
+            <button class="primary-btn" id="quickSaleBtn">＋ Record a sale</button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total revenue</span><span class="stat-icon blue">₹</span></div><strong id="revenueStat">₹2,48,560</strong><div class="stat-foot"><span class="trend up">↗ 12.8%</span><span>vs last month</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Total sales</span><span class="stat-icon violet">↗</span></div><strong id="salesStat">1,284</strong><div class="stat-foot"><span class="trend up">↗ 8.2%</span><span>vs last month</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon orange">₹</span></div><strong id="expenseStat">₹86,420</strong><div class="stat-foot"><span class="trend down">↘ 3.4%</span><span>vs last month</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Net profit</span><span class="stat-icon green">◈</span></div><strong id="profitStat">₹1,62,140</strong><div class="stat-foot"><span class="trend up">↗ 16.5%</span><span>vs last month</span></div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel revenue-panel">
+              <div class="panel-heading"><div><h2>Revenue overview</h2><p class="muted">Track how your business is performing</p></div><select id="revenueRange" class="select-control"><option value="week">This week</option><option value="month" selected>This month</option><option value="year">This year</option></select></div>
+              <div class="chart-legend"><span><i class="legend-dot revenue-dot"></i>Revenue</span><span><i class="legend-dot profit-dot"></i>Profit</span></div>
+              <div class="chart-wrap"><div class="y-labels"><span>₹60k</span><span>₹45k</span><span>₹30k</span><span>₹15k</span><span>₹0</span></div><svg class="line-chart" viewBox="0 0 650 220" preserveAspectRatio="none" role="img" aria-label="Revenue and profit line chart"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#4e78ed" stop-opacity=".20"/><stop offset="100%" stop-color="#4e78ed" stop-opacity="0"/></linearGradient></defs><g class="grid-lines"><path d="M0 12H650 M0 60H650 M0 108H650 M0 156H650 M0 204H650"/></g><path class="area-path" d="M0 160 C45 145 55 112 100 125 S165 150 200 98 S260 82 300 105 S365 50 400 67 S465 100 500 55 S570 30 600 48 S630 28 650 18 L650 210 L0 210Z"/><path class="revenue-line" d="M0 160 C45 145 55 112 100 125 S165 150 200 98 S260 82 300 105 S365 50 400 67 S465 100 500 55 S570 30 600 48 S630 28 650 18"/><path class="profit-line" d="M0 188 C45 175 55 165 100 170 S165 182 200 155 S260 145 300 160 S365 112 400 130 S465 145 500 118 S570 95 600 110 S630 85 650 78"/></svg></div>
+              <div class="x-labels"><span>01</span><span>05</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
+            </article>
+            <article class="panel insight-panel">
+              <div class="panel-heading"><div><span class="ai-kicker">✧ BIZPILOT AI</span><h2>Business insights</h2></div><span class="sparkle">✧</span></div>
+              <div class="insight-item"><span class="insight-bullet green-bullet">↗</span><div><strong>Sales are trending up</strong><p>Your revenue is 12.8% higher than last month. Keep promoting your best sellers.</p></div></div>
+              <div class="insight-item"><span class="insight-bullet amber-bullet">!</span><div><strong>Restock is recommended</strong><p>Wireless Mouse and Notebook A5 are running low on stock.</p></div></div>
+              <button class="text-btn" data-page="assistant">Explore all insights <span>→</span></button>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel transactions-panel">
+              <div class="panel-heading"><div><h2>Recent transactions</h2><p class="muted">Your latest business activity</p></div><button class="text-btn" data-page="sales">View all →</button></div>
+              <div class="table-scroll"><table><thead><tr><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentTransactions"></tbody></table></div>
+            </article>
+            <article class="panel stock-panel">
+              <div class="panel-heading"><div><h2>Stock alerts</h2><p class="muted">Products to keep an eye on</p></div><span class="count-badge">2 alerts</span></div>
+              <div class="stock-item"><div class="product-thumb purple-thumb">⌁</div><div class="stock-info"><strong>Wireless Mouse</strong><small>Electronics · SKU 1024</small></div><span class="stock-low">4 left</span></div>
+              <div class="stock-item"><div class="product-thumb peach-thumb">▤</div><div class="stock-info"><strong>Notebook A5</strong><small>Stationery · SKU 2041</small></div><span class="stock-low">7 left</span></div>
+              <button class="text-btn" data-page="inventory">Manage inventory →</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-inventory">
+          <div class="page-heading"><div><p class="eyebrow">PRODUCTS & STOCK</p><h1>Inventory</h1><p class="muted">Keep your products organised and your stock up to date.</p></div><button class="primary-btn" id="addProductBtn">＋ Add product</button></div>
+          <div class="mini-stat-row"><div class="mini-stat"><span>Total products</span><strong id="productCount">8</strong></div><div class="mini-stat"><span>Stock value</span><strong>₹1,84,500</strong></div><div class="mini-stat"><span>Low stock items</span><strong class="warning-text">2</strong></div></div>
+          <article class="panel table-panel"><div class="table-toolbar"><div class="search-box">⌕ <input id="productSearch" placeholder="Search products..." aria-label="Search products"></div><select class="select-control" id="stockFilter"><option value="all">All stock</option><option value="low">Low stock</option><option value="healthy">In stock</option></select></div>
+            <div class="table-scroll"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Quantity</th><th>Status</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-sales">
+          <div class="page-heading"><div><p class="eyebrow">ORDERS & PERFORMANCE</p><h1>Sales</h1><p class="muted">Review your transactions and record new sales.</p></div><button class="primary-btn" id="salesRecordBtn">＋ Record a sale</button></div>
+          <div class="mini-stat-row"><div class="mini-stat"><span>Sales this month</span><strong id="salesPageCount">1,284</strong></div><div class="mini-stat"><span>Average order value</span><strong>₹1,936</strong></div><div class="mini-stat"><span>Completed orders</span><strong>96.8%</strong></div></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><h2>All transactions</h2><p class="muted">A sample view of recent orders</p></div><div class="search-box">⌕ <input id="salesSearch" placeholder="Search customer..." aria-label="Search sales"></div></div><div class="table-scroll"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead><tbody id="salesRows"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-expenses">
+          <div class="page-heading"><div><p class="eyebrow">COST CONTROL</p><h1>Expenses</h1><p class="muted">Understand where your business spends money.</p></div><button class="primary-btn" id="addExpenseBtn">＋ Add expense</button></div>
+          <div class="mini-stat-row"><div class="mini-stat"><span>Total expenses</span><strong>₹86,420</strong></div><div class="mini-stat"><span>Largest category</span><strong>Operations</strong></div><div class="mini-stat"><span>Compared to last month</span><strong class="positive-text">↓ 3.4%</strong></div></div>
+          <div class="expense-grid"><article class="panel"><div class="panel-heading"><div><h2>Expense breakdown</h2><p class="muted">Monthly spending by category</p></div></div><div class="donut-area"><div class="donut-chart"><div><strong>₹86.4k</strong><small>Total spend</small></div></div><div class="donut-legend"><p><i class="d1"></i>Operations <b>42%</b></p><p><i class="d2"></i>Inventory <b>28%</b></p><p><i class="d3"></i>Marketing <b>18%</b></p><p><i class="d4"></i>Other <b>12%</b></p></div></div></article><article class="panel"><div class="panel-heading"><div><h2>Recent expenses</h2><p class="muted">Latest recorded costs</p></div></div><div id="expenseList" class="expense-list"></div></article></div>
+        </section>
+
+        <section class="page-section" id="page-customers">
+          <div class="page-heading"><div><p class="eyebrow">PEOPLE & RELATIONSHIPS</p><h1>Customers</h1><p class="muted">A simple view of the people who support your business.</p></div><button class="primary-btn" id="addCustomerBtn">＋ Add customer</button></div>
+          <div class="mini-stat-row"><div class="mini-stat"><span>Total customers</span><strong id="customerCount">426</strong></div><div class="mini-stat"><span>Repeat customers</span><strong>38%</strong></div><div class="mini-stat"><span>New this month</span><strong>54</strong></div></div>
+          <article class="panel table-panel"><div class="table-toolbar"><h2>Customer directory</h2><div class="search-box">⌕ <input id="customerSearch" placeholder="Search customers..." aria-label="Search customers"></div></div><div class="table-scroll"><table><thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Total orders</th><th>Total spent</th></tr></thead><tbody id="customerRows"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-reports">
+          <div class="page-heading"><div><p class="eyebrow">BUSINESS PERFORMANCE</p><h1>Reports & analytics</h1><p class="muted">Turn business activity into clearer decisions.</p></div><button class="primary-btn" id="downloadReportBtn">↓ Download report</button></div>
+          <div class="stat-grid report-stats"><article class="stat-card"><div class="stat-top"><span>Gross revenue</span><span class="stat-icon blue">₹</span></div><strong>₹2,48,560</strong><div class="stat-foot"><span class="trend up">↗ 12.8%</span><span>month over month</span></div></article><article class="stat-card"><div class="stat-top"><span>Net profit</span><span class="stat-icon green">◈</span></div><strong>₹1,62,140</strong><div class="stat-foot"><span class="trend up">↗ 16.5%</span><span>month over month</span></div></article><article class="stat-card"><div class="stat-top"><span>Profit margin</span><span class="stat-icon violet">％</span></div><strong>65.2%</strong><div class="stat-foot"><span class="trend up">↗ 2.1%</span><span>month over month</span></div></article><article class="stat-card"><div class="stat-top"><span>Orders</span><span class="stat-icon orange">▣</span></div><strong>1,284</strong><div class="stat-foot"><span class="trend up">↗ 8.2%</span><span>month over month</span></div></article></div>
+          <article class="panel"><div class="panel-heading"><div><h2>Monthly performance</h2><p class="muted">Illustrative revenue and profit data</p></div></div><div class="bar-chart" id="barChart"></div></article>
+          <p class="disclaimer">Note: This demonstration uses sample business data for educational purposes.</p>
+        </section>
+
+        <section class="page-section" id="page-assistant">
+          <div class="page-heading"><div><p class="eyebrow">YOUR BUSINESS COPILOT</p><h1>AI Business Assistant <span class="ai-title">✧</span></h1><p class="muted">Ask questions and explore practical ideas for your business.</p></div></div>
+          <div class="assistant-layout"><article class="panel chat-panel"><div class="chat-header"><div class="ai-orb">✧</div><div><strong>BizPilot AI</strong><small><span class="online-dot"></span> Ready to help</small></div><span class="powered">DEMO ASSISTANT</span></div><div class="chat-messages" id="chatMessages"><div class="message ai-message"><div class="message-avatar">✧</div><div class="message-bubble"><strong>Hello, Himanshu!</strong><p>I'm your BizPilot assistant. I can help you explore sales trends, inventory priorities and business improvement ideas. What would you like to know?</p></div></div></div><div class="suggestion-chips"><button data-question="How can I increase my sales?">How can I increase sales?</button><button data-question="Which products need restocking?">Which products need restocking?</button><button data-question="Analyze my monthly profit.">Analyze my profit</button></div><form class="chat-input-row" id="chatForm"><input id="chatInput" placeholder="Ask something about your business..." autocomplete="off" aria-label="Ask BizPilot AI"><button class="send-btn" aria-label="Send message">↑</button></form><p class="chat-note">Demo feature · Responses are generated from sample information and are not connected to a live AI service.</p></article><aside class="panel assistant-side"><span class="ai-kicker">✧ QUICK START</span><h2>Ideas to explore</h2><div class="quick-idea"><span>01</span><div><strong>Grow your revenue</strong><p>Explore ways to improve repeat purchases.</p></div></div><div class="quick-idea"><span>02</span><div><strong>Manage stock better</strong><p>Spot products that may need attention.</p></div></div><div class="quick-idea"><span>03</span><div><strong>Understand costs</strong><p>Review spending and protect margins.</p></div></div></aside></div>
+        </section>
+      </div>
+      <footer class="footer"><span>© 2026 BizPilot. Built for smarter business decisions.</span><span>Made with purpose <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><p class="eyebrow">BIZPILOT WORKSPACE</p><h2 id="modalTitle">Add item</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit">Save details</button></div></form></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
